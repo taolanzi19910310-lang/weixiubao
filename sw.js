@@ -6,7 +6,7 @@
  *
  * 发布新版本时：改一下下面的 VERSION（比如 v1 → v2），手机下次打开就会拿到新文件。
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'repair-app-' + VERSION;
 
 const FILES = [
@@ -20,8 +20,10 @@ const FILES = [
   './order-quote.js',
   './customers.js',
   './unpaid.js',
+  './settings.js',
   './router.js',
   './app.js',
+  './pwa.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

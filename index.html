@@ -43,13 +43,46 @@
           <div class="summary" id="list-summary"></div>
           <div class="list" id="order-list"></div>
 
-          <details class="dev-tools">
-            <summary>数据管理</summary>
+          <details class="dev-tools" id="settings-box">
+            <summary>设置与数据<span class="dot" id="backup-dot" hidden title="该备份数据了"></span></summary>
             <div class="dev-tools-body">
               <div id="install-box" class="install-box" hidden>
                 <button class="btn btn-primary" data-action="install-app">📲 安装到手机桌面</button>
                 <p id="install-hint" class="install-hint"></p>
               </div>
+              <section class="set-card">
+                <h3>我的收款码</h3>
+                <p class="set-hint">上传你自己的微信 / 支付宝收款码。客户扫码付款，钱直接进你自己的账户，不用提现。</p>
+                <div class="qr-slots">
+                  <div class="qr-slot">
+                    <div class="qr-thumb" id="qr-thumb-wechat"></div>
+                    <div class="qr-name">微信</div>
+                    <div class="qr-btns">
+                      <button type="button" class="chip-btn" data-action="qr-upload" data-kind="wechat">上传</button>
+                      <button type="button" class="chip-btn" data-action="qr-remove" data-kind="wechat" hidden>删除</button>
+                    </div>
+                  </div>
+                  <div class="qr-slot">
+                    <div class="qr-thumb" id="qr-thumb-alipay"></div>
+                    <div class="qr-name">支付宝</div>
+                    <div class="qr-btns">
+                      <button type="button" class="chip-btn" data-action="qr-upload" data-kind="alipay">上传</button>
+                      <button type="button" class="chip-btn" data-action="qr-remove" data-kind="alipay" hidden>删除</button>
+                    </div>
+                  </div>
+                </div>
+                <input type="file" id="qr-file" accept="image/*" hidden>
+              </section>
+
+              <section class="set-card">
+                <h3>数据备份</h3>
+                <p class="set-hint" id="backup-info"></p>
+                <button type="button" class="btn btn-primary" data-action="backup-export">💾 导出备份</button>
+                <button type="button" class="btn btn-secondary" id="backup-share-btn" data-action="backup-share" hidden>📤 发送备份（微信等）</button>
+                <button type="button" class="btn btn-secondary" data-action="backup-import">📥 导入备份</button>
+                <input type="file" id="backup-file" accept=".json,application/json" hidden>
+              </section>
+
               <button class="btn btn-secondary" data-action="reset-sample">重置为示例数据</button>
               <button class="btn btn-danger" data-action="clear-all">清空所有数据</button>
             </div>
@@ -280,6 +313,18 @@
       </div>
     </div>
 
+    <!-- 收款码（出示给客户扫） -->
+    <div id="pay-modal" class="pay-modal" hidden>
+      <div class="pay-card" role="dialog" aria-modal="true" aria-label="收款码">
+        <button type="button" class="pay-close" id="pay-close" aria-label="关闭">✕</button>
+        <div class="pay-title" id="pay-title"></div>
+        <div class="pay-amount" id="pay-amount"></div>
+        <div class="pay-tabs" id="pay-tabs"></div>
+        <div class="pay-qr" id="pay-qr"></div>
+        <button type="button" class="btn btn-paid" id="pay-done" hidden>✓ 客户已付款，标记已收款</button>
+      </div>
+    </div>
+
     <!-- 照片大图预览（详情页 / 完工记录页共用） -->
     <div id="lightbox" class="lightbox" hidden>
       <button type="button" class="lb-close" id="lb-close" aria-label="关闭">✕</button>
@@ -300,6 +345,7 @@
   <script src="order-quote.js"></script>
   <script src="customers.js"></script>
   <script src="unpaid.js"></script>
+  <script src="settings.js"></script>
   <script src="router.js"></script>
   <script src="app.js"></script>
   <script src="pwa.js"></script>

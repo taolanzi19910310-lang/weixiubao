@@ -407,17 +407,26 @@ function storageUsedChars() {
 
 const PROFILE_KEY = 'repairapp.profile';
 
-/** 师傅自己的名称和电话，显示在报价单上 */
+/** 师傅自己的名称、电话（显示在报价单上）和收款码图片 */
 function getProfile() {
-  const p = Storage.get(PROFILE_KEY, null);
-  return { name: (p && p.name) || '', phone: (p && p.phone) || '' };
+  const p = Storage.get(PROFILE_KEY, null) || {};
+  const qr = p.payQr || {};
+  return {
+    name: p.name || '',
+    phone: p.phone || '',
+    payQr: { wechat: qr.wechat || '', alipay: qr.alipay || '' }
+  };
 }
 
-function saveProfile(profile) {
-  return Storage.set(PROFILE_KEY, {
-    name: String(profile.name || '').trim(),
-    phone: String(profile.phone || '').trim()
-  });
+/** 保存资料：只更新传进来的字段，其余（比如收款码）保持不变 */
+function saveProfile(patch) {
+  const cur = getProfile();
+  const next = {
+    name: 'name' in patch ? String(patch.name || '').trim() : cur.name,
+    phone: 'phone' in patch ? String(patch.phone || '').trim() : cur.phone,
+    payQr: 'payQr' in patch ? Object.assign({ wechat: '', alipay: '' }, patch.payQr) : cur.payQr
+  };
+  return Storage.set(PROFILE_KEY, next);
 }
 
 /** 工单号：取 id 末尾 6 位，口头报给客户也方便 */

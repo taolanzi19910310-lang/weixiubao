@@ -50,7 +50,10 @@ const UnpaidTab = (() => {
         </div>
         <div class="unpaid-age${overdue ? ' overdue' : ''}">${ageText}</div>
         ${phoneLine}
-        <button type="button" class="btn btn-paid" data-action="mark-paid" data-id="${esc(o.id)}">✓ 标记已收款</button>
+        <div class="unpaid-actions">
+          <button type="button" class="btn btn-secondary btn-qr" data-action="show-qr" data-id="${esc(o.id)}">📲 收款码</button>
+          <button type="button" class="btn btn-paid" data-action="mark-paid" data-id="${esc(o.id)}">✓ 标记已收款</button>
+        </div>
       </article>`;
   }
 

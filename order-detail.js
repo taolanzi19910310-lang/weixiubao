@@ -117,7 +117,8 @@ const DetailPage = (() => {
       default:
         return o.paid
           ? edit + '<button type="button" class="btn btn-done" disabled>✓ 已收款，已结清</button>'
-          : edit + '<button type="button" class="btn btn-primary" data-act="paid">标记已收款</button>';
+          : edit + '<button type="button" class="btn btn-secondary" data-act="qr">📲 收款码</button>' +
+            '<button type="button" class="btn btn-primary" data-act="paid">标记已收款</button>';
     }
   }
 
@@ -216,6 +217,10 @@ const DetailPage = (() => {
 
       case 'complete':
         navigate(`#/order/${urlId()}/complete`);
+        break;
+
+      case 'qr':
+        Settings.show(order.id);
         break;
 
       case 'paid':

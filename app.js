@@ -207,6 +207,7 @@ function renderAll() {
   UnpaidTab.render();
   CustomersTab.render();
   renderTabBadge();
+  if (typeof Settings !== 'undefined') Settings.refresh();
 }
 
 function switchTab(tab) {

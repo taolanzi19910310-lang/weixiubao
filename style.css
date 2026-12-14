@@ -1268,3 +1268,57 @@ body.on-sub .toast { bottom: calc(var(--safe-b) + 96px); }
 /* ===== 安装到桌面 ===== */
 .install-box { display: flex; flex-direction: column; gap: 6px; }
 .install-hint { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* ===== 设置与数据：收款码 / 备份 ===== */
+.dev-tools summary .dot {
+  width: 9px; height: 9px; margin-left: 8px;
+  border-radius: 50%; background: var(--danger);
+}
+.set-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; background: var(--bg, #f4f6fa); border-radius: 12px; color: var(--text, #1f2937);
+}
+.set-card h3 { margin: 0; font-size: 16px; }
+.set-hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.qr-slots { display: flex; gap: 12px; }
+.qr-slot { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.qr-thumb {
+  width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; overflow: hidden;
+  font-size: 13px; color: var(--muted);
+}
+.qr-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.qr-name { font-size: 14px; font-weight: 600; }
+.qr-btns { display: flex; gap: 6px; }
+
+/* 待收款卡片底部两个按钮 / 详情页收款码按钮 */
+.unpaid-actions { display: flex; gap: 10px; margin-top: 12px; }
+.unpaid-actions .btn { margin-top: 0; }
+.unpaid-actions .btn-qr { flex: 0 0 auto; width: auto; min-width: 112px; }
+.unpaid-actions .btn-paid { flex: 1; }
+
+/* ===== 收款码弹层（让客户扫） ===== */
+body.modal-open { overflow: hidden; }
+.pay-modal {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, .6);
+}
+.pay-card {
+  position: relative; width: 100%; max-width: 380px; max-height: 100%; overflow: auto;
+  padding: 22px 18px 18px; background: #fff; border-radius: 18px; text-align: center;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pay-close {
+  position: absolute; top: 8px; right: 8px; width: 40px; height: 40px;
+  border-radius: 50%; background: #f1f5f9; font-size: 18px; color: #475569;
+}
+.pay-title { font-size: 15px; color: var(--muted); padding: 0 36px; }
+.pay-amount { font-size: 38px; font-weight: 800; color: var(--danger); line-height: 1.1; }
+.pay-tabs { display: flex; gap: 8px; justify-content: center; }
+.pay-tab { flex: 1; min-height: 40px; border-radius: 10px; background: #f1f5f9; font-size: 15px; font-weight: 600; color: #475569; }
+.pay-tab.active { background: var(--accent); color: #fff; }
+.pay-single { font-size: 15px; font-weight: 600; color: #475569; }
+.pay-qr img { width: 100%; max-width: 300px; aspect-ratio: 1; object-fit: contain; border: 1px solid #e5e7eb; border-radius: 12px; }
+.pay-empty { padding: 18px 4px; font-size: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pay-empty small { font-size: 13px; line-height: 1.5; color: var(--muted); }

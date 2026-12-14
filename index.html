@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6feb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>维修工单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ 页面一：首页（工单 / 待收款 / 客户 三个标签） ============ -->
+    <div id="page-home" class="page">
+
+      <header class="topbar">
+        <h1 id="page-title">维修工单</h1>
+        <button class="btn-new" id="btn-new-order" data-action="new-order">
+          <span class="btn-new-plus">＋</span>新建工单
+        </button>
+      </header>
+
+      <main class="content">
+
+        <!-- 标签：工单列表 -->
+        <section id="view-home" class="view active" aria-label="工单列表">
+          <div class="filter-bar">
+            <div class="chips" id="order-filters" aria-label="工单状态筛选"></div>
+          </div>
+
+          <!-- 未收款提醒条：有欠款时显示，点击去“待收款”标签 -->
+          <button type="button" class="unpaid-banner" id="unpaid-banner" data-action="go-unpaid" hidden></button>
+
+          <div class="summary" id="list-summary"></div>
+          <div class="list" id="order-list"></div>
+
+          <details class="dev-tools">
+            <summary>数据管理</summary>
+            <div class="dev-tools-body">
+              <button class="btn btn-secondary" data-action="reset-sample">重置为示例数据</button>
+              <button class="btn btn-danger" data-action="clear-all">清空所有数据</button>
+            </div>
+          </details>
+        </section>
+
+        <!-- 标签：待收款 -->
+        <section id="view-unpaid" class="view" aria-label="待收款">
+          <div id="unpaid-summary"></div>
+          <div class="list" id="unpaid-list"></div>
+        </section>
+
+        <!-- 标签：客户 -->
+        <section id="view-customers" class="view" aria-label="客户">
+          <input id="customer-search" class="search" type="search"
+                 placeholder="搜索姓名 / 电话 / 地址" autocomplete="off">
+          <div class="chips cust-chips" id="customer-filters" aria-label="客户筛选"></div>
+          <div class="list" id="customer-list"></div>
+        </section>
+
+      </main>
+
+      <nav class="tabbar" id="tabbar">
+        <button class="tab active" data-tab="home">
+          <span class="tab-icon">🏠</span><span class="tab-text">首页</span>
+        </button>
+        <button class="tab" data-tab="unpaid">
+          <span class="tab-icon">💰</span><span class="tab-text">待收款</span>
+          <span class="tab-badge" id="tab-unpaid-badge" hidden>0</span>
+        </button>
+        <button class="tab" data-tab="customers">
+          <span class="tab-icon">👥</span><span class="tab-text">客户</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= 页面二：工单详情 ================= -->
+    <div id="page-detail" class="page detail-page" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="back-btn" id="detail-back" aria-label="返回">‹</button>
+          <h1>工单详情</h1>
+        </div>
+        <button type="button" class="top-link" id="detail-quote-btn">📄 报价单</button>
+      </header>
+
+      <main class="content edit-content" id="detail-body"></main>
+
+      <!-- 底部操作栏：按钮由 JS 根据工单状态生成 -->
+      <div class="savebar actionbar" id="detail-actions"></div>
+    </div>
+
+    <!-- ================= 页面三：新建 / 编辑工单 ================= -->
+    <div id="page-edit" class="page edit-page" hidden>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="back-btn" id="edit-back" aria-label="返回">‹</button>
+          <h1 id="edit-title">新建工单</h1>
+        </div>
+      </header>
+
+      <main class="content edit-content">
+        <form id="order-form" novalidate autocomplete="off">
+
+          <!-- 客户信息：先填电话，可自动匹配老客户 -->
+          <section class="panel">
+            <h2 class="panel-title">客户信息</h2>
+
+            <div class="field">
+              <label class="field-label" for="e-phone">电话</label>
+              <input class="input" id="e-phone" type="tel" inputmode="tel" maxlength="20"
+                     placeholder="输入电话，自动匹配老客户">
+              <div class="match-box" id="e-match" hidden></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="e-name">姓名<span class="req">*</span></label>
+              <input class="input" id="e-name" type="text" maxlength="30" placeholder="客户称呼，如：张阿姨">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="e-address">地址</label>
+              <input class="input" id="e-address" type="text" maxlength="100" placeholder="小区 / 楼栋 / 门牌号">
+            </div>
+          </section>
+
+          <!-- 服务类型 -->
+          <section class="panel">
+            <h2 class="panel-title">服务类型</h2>
+            <div class="choices" id="e-service"></div>
+          </section>
+
+          <!-- 预约时间 -->
+          <section class="panel">
+            <h2 class="panel-title">预约时间</h2>
+            <input class="input" id="e-time" type="datetime-local" aria-label="预约时间">
+          </section>
+
+          <!-- 维修项目 -->
+          <section class="panel">
+            <h2 class="panel-title">维修项目</h2>
+            <div class="quick-row" id="e-quick"></div>
+            <div id="e-items"></div>
+            <p class="items-empty" id="e-items-empty" hidden>还没有项目，点下方按钮添加</p>
+            <button type="button" class="btn btn-secondary" id="e-add-item">＋ 添加项目</button>
+          </section>
+
+          <!-- 状态与备注 -->
+          <section class="panel">
+            <h2 class="panel-title">状态与备注</h2>
+            <div class="choices" id="e-status"></div>
+
+            <label class="switch-row" id="e-paid-row" hidden>
+              <span>已收款</span>
+              <input type="checkbox" id="e-paid" class="switch">
+            </label>
+
+            <div class="field note-field">
+              <label class="field-label" for="e-note">维修备注</label>
+              <textarea class="input" id="e-note" rows="3" maxlength="500"
+                        placeholder="故障现象、处理过程、注意事项…"></textarea>
+            </div>
+          </section>
+
+          <!-- 仅编辑时显示 -->
+          <div id="e-delete-wrap" hidden>
+            <button type="button" class="btn btn-danger" id="e-delete">删除这张工单</button>
+          </div>
+
+        </form>
+      </main>
+
+      <!-- 底部固定栏：总金额 + 保存，单手可点 -->
+      <div class="savebar">
+        <div class="savebar-total">
+          <span>总金额</span>
+          <strong id="e-total">¥0</strong>
+        </div>
+        <button type="button" class="btn btn-primary savebar-btn" id="e-save">保存工单</button>
+      </div>
+    </div>
+
+    <!-- ================= 页面四：填写 / 修改完工记录 ================= -->
+    <div id="page-complete" class="page complete-page" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="back-btn" id="complete-back" aria-label="返回">‹</button>
+          <h1 id="complete-title">填写完工记录</h1>
+        </div>
+      </header>
+
+      <main class="content edit-content">
+        <section class="panel" id="c-summary"></section>
+
+        <section class="panel">
+          <h2 class="panel-title">维修前照片<span class="count-tag" id="c-before-count">0/4</span></h2>
+          <div class="photo-grid" id="c-before"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">维修后照片<span class="count-tag" id="c-after-count">0/4</span></h2>
+          <div class="photo-grid" id="c-after"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">维修说明<span class="req">*</span></h2>
+          <textarea class="input" id="c-note" rows="5" maxlength="500"
+                    placeholder="故障原因、处理过程、更换的配件、后续建议…"></textarea>
+
+          <label class="switch-row">
+            <span>已当场收款</span>
+            <input type="checkbox" id="c-paid" class="switch">
+          </label>
+        </section>
+
+        <p class="storage-hint" id="c-storage"></p>
+
+        <!-- 选照片用的文件框：由“拍照 / 相册”按钮触发（手机上可选择拍照或相册） -->
+        <input type="file" id="c-file" class="file-hidden" accept="image/*" multiple>
+      </main>
+
+      <div class="savebar">
+        <div class="savebar-total">
+          <span>合计</span>
+          <strong id="c-total">¥0</strong>
+        </div>
+        <button type="button" class="btn btn-primary savebar-btn" id="c-submit">提交完工</button>
+      </div>
+    </div>
+
+    <!-- ================= 页面五：报价单 ================= -->
+    <div id="page-quote" class="page quote-page" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="back-btn" id="quote-back" aria-label="返回">‹</button>
+          <h1>报价单</h1>
+        </div>
+      </header>
+
+      <main class="content edit-content">
+        <div class="q-sheet" id="q-sheet"></div>
+        <div class="quote-tools">
+          <button type="button" class="link-btn" id="q-profile">✎ 设置报价单上的名称和电话</button>
+        </div>
+      </main>
+
+      <div class="savebar actionbar">
+        <button type="button" class="btn btn-secondary" id="q-copy">复制文字</button>
+        <button type="button" class="btn btn-secondary" id="q-image">保存图片</button>
+        <button type="button" class="btn btn-primary" id="q-share">分享</button>
+      </div>
+    </div>
+
+    <!-- ================= 页面六：客户详情 ================= -->
+    <div id="page-customer" class="page customer-page" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="back-btn" id="customer-back" aria-label="返回">‹</button>
+          <h1>客户详情</h1>
+        </div>
+      </header>
+
+      <main class="content edit-content" id="customer-body"></main>
+
+      <div class="savebar actionbar">
+        <button type="button" class="btn btn-primary" id="customer-new-order">＋ 为 TA 新建工单</button>
+      </div>
+    </div>
+
+    <!-- 照片大图预览（详情页 / 完工记录页共用） -->
+    <div id="lightbox" class="lightbox" hidden>
+      <button type="button" class="lb-close" id="lb-close" aria-label="关闭">✕</button>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">‹</button>
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
+      <div class="lb-count" id="lb-count"></div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 加载顺序：数据层 → 各页面 / 标签 → 路由 → 首页 -->
+  <script src="data.js"></script>
+  <script src="order-edit.js"></script>
+  <script src="order-detail.js"></script>
+  <script src="order-complete.js"></script>
+  <script src="order-quote.js"></script>
+  <script src="customers.js"></script>
+  <script src="unpaid.js"></script>
+  <script src="router.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

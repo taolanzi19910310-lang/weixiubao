@@ -7,7 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
-  <title>维修工单</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="维修宝">
+  <meta name="description" content="水电、家电维修技工专用：工单、客户、收款管理，数据保存在本机，离线可用。">
+  <title>维修宝</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +46,10 @@
           <details class="dev-tools">
             <summary>数据管理</summary>
             <div class="dev-tools-body">
+              <div id="install-box" class="install-box" hidden>
+                <button class="btn btn-primary" data-action="install-app">📲 安装到手机桌面</button>
+                <p id="install-hint" class="install-hint"></p>
+              </div>
               <button class="btn btn-secondary" data-action="reset-sample">重置为示例数据</button>
               <button class="btn btn-danger" data-action="clear-all">清空所有数据</button>
             </div>
@@ -292,5 +302,6 @@
   <script src="unpaid.js"></script>
   <script src="router.js"></script>
   <script src="app.js"></script>
+  <script src="pwa.js"></script>
 </body>
 </html>

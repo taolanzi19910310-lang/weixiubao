@@ -1264,3 +1264,7 @@ body.on-sub .toast { bottom: calc(var(--safe-b) + 96px); }
   .order-name { font-size: 17px; }
   .amount { font-size: 20px; }
 }
+
+/* ===== 安装到桌面 ===== */
+.install-box { display: flex; flex-direction: column; gap: 6px; }
+.install-hint { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
